@@ -1,8 +1,9 @@
 from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView, RetrieveUpdateAPIView, \
     RetrieveDestroyAPIView
 from page.models import Blog, Car
-from page.serializers import BlogSerializer, BlogListSerializer, CarCreateSerializer, CarListSerializer, \
+from page.page_serializers.car import  CarCreateSerializer, CarListSerializer, \
     CarRetrieveDestroySerializer
+from page.serializers import BlogSerializer, BlogListSerializer
 
 
 # Create your views here.

@@ -8,6 +8,17 @@ class Car(models.Model):
     def __str__(self):
         return self.title
 
+class Rent(models.Model):
+    username = models.CharField(max_length=200)
+    car_id = models.ForeignKey(Car,on_delete=models.CASCADE,related_name='rents')
+    duration = models.IntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def total_price(self):
+        return self.duration*self.car_id.price
+
 class Blog(models.Model):
     title = models.CharField(max_length=200)
     content = models.TextField()
