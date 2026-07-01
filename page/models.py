@@ -16,6 +16,8 @@ class Rent(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     @property
+
+
     def total_price(self):
         return self.duration*self.car_id.price
 
@@ -27,3 +29,13 @@ class Blog(models.Model):
 
     def __str__(self):
         return self.title
+
+
+
+
+
+class FIFA(models.Model):
+    title = models.CharField(max_length=200)
+    team_count=models.IntegerField()
+    address=models.CharField(max_length=300)
+
