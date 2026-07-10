@@ -1,6 +1,7 @@
 from django.db import models
 
 # Create your models here.
+
 class Car(models.Model):
     title = models.CharField(max_length=200)
     price = models.IntegerField()
@@ -16,8 +17,6 @@ class Rent(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     @property
-
-
     def total_price(self):
         return self.duration*self.car_id.price
 

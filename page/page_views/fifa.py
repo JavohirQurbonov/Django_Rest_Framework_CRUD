@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 
 from page.models import FIFA
@@ -37,7 +37,7 @@ def update_fifa(request,pk):
 
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-
+# @permission_classes([Is])
 @api_view(['DELETE'])
 def delete_fifa(request,pk):
     fifa = FIFA.objects.get(pk=pk)

@@ -24,7 +24,8 @@ class CarCreateSerializer(serializers.Serializer):
         instance.save()
         return instance
 
-    def validate_price(self,attr):
+    @staticmethod
+    def validate_price(attr):
         if attr<0:
             raise serializers.ValidationError("Musbat son bo'lishi kerak!")
         return attr

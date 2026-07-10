@@ -16,13 +16,20 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
+from rest_framework.authtoken.views import obtain_auth_token
 
+from accounts.views import LoginWithJWT
+# from django.contrib.auth import views as auth_views
 from page.views import BlogCreateAPIView, BlogListAPIView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/v1/',include([
         path('page/',include('page.urls')),
+        # path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+        path('login/',include('rest_framework.urls')),
+        path('api/token/',obtain_auth_token,name='api_token_auth'),
+        path('api/mixtoken/',LoginWithJWT.as_view())
 
     ]))
 
